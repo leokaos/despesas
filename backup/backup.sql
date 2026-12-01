@@ -669,6 +669,7 @@ COPY despesas_db.cotacao (id, origem, destino, taxa, data) FROM stdin;
 28	EURO	REAL	5.86	2026-07-19
 29	EURO	REAL	6.04	2026-08-19
 30	EURO	REAL	5.95	2026-09-04
+31	EURO	REAL	6.01	2026-11-29
 \.
 
 
@@ -15640,6 +15641,7 @@ COPY despesas_db.notificacao (id, executado, origem_alerta_id, target_date) FROM
 27	t	8	2026-11-06
 29	f	5	2026-12-08
 30	f	7	2026-12-15
+31	f	2	2026-12-11
 3	t	2	2026-08-11
 5	t	3	2026-08-12
 7	t	7	2026-08-14
@@ -16126,7 +16128,7 @@ SELECT pg_catalog.setval('despesas_db.alerta_id_seq', 8, true);
 -- Name: cotacao_id_seq; Type: SEQUENCE SET; Schema: despesas_db; Owner: despesas
 --
 
-SELECT pg_catalog.setval('despesas_db.cotacao_id_seq', 30, true);
+SELECT pg_catalog.setval('despesas_db.cotacao_id_seq', 31, true);
 
 
 --
@@ -16175,7 +16177,7 @@ SELECT pg_catalog.setval('despesas_db.movimentacao_id_seq', 7728, true);
 -- Name: notificacao_id_seq; Type: SEQUENCE SET; Schema: despesas_db; Owner: despesas
 --
 
-SELECT pg_catalog.setval('despesas_db.notificacao_id_seq', 30, true);
+SELECT pg_catalog.setval('despesas_db.notificacao_id_seq', 31, true);
 
 
 --
