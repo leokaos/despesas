@@ -627,10 +627,10 @@ VISA	10	12	3500.00	23	\N
 --
 
 COPY despesas_db.conta (saldo, id) FROM stdin;
-4525.06	28
-23813.78	3
 0.00	4
 29236.83	5
+10921.06	28
+22905.62	3
 \.
 
 
@@ -7895,6 +7895,10 @@ t	7724	4	\N	\N
 t	7725	4	\N	\N
 t	7726	108	\N	\N
 t	7727	4	\N	\N
+t	7731	4	\N	\N
+t	7733	107	\N	\N
+t	7734	107	\N	\N
+t	7735	107	\N	\N
 \.
 
 
@@ -15620,6 +15624,13 @@ COPY despesas_db.movimentacao (id, descricao, pagamento, valor, vencimento, debi
 7724	DA COMGAS 48353698 	2026-11-25	12.40	2026-10-15	5	REAL
 7726	PIX QRS JUSTICA ELE30/09	2026-11-25	3.51	2026-09-30	5	REAL
 7727	DA VIVO-SP 13706597 	2026-11-25	172.00	2026-09-10	5	REAL
+7730	IVA Novembro 2026	2026-12-02	1196.00	2026-11-30	28	EURO
+7729	Pagamento Novembro 2026	2026-12-02	5200.00	2026-11-29	28	EURO
+7731	Alguel	2026-12-02	650.00	2026-12-02	3	EURO
+7732	Novembro 2026	\N	219.24	2026-11-30	3	EURO
+7733	Via verde	2026-12-02	3.60	2026-11-30	3	EURO
+7734	Uber	2026-12-02	31.95	2026-11-27	3	EURO
+7735	Ocidental	2026-12-02	3.37	2026-12-01	3	EURO
 \.
 
 
@@ -15642,6 +15653,7 @@ COPY despesas_db.notificacao (id, executado, origem_alerta_id, target_date) FROM
 29	f	5	2026-12-08
 30	f	7	2026-12-15
 31	f	2	2026-12-11
+32	f	8	2026-12-08
 3	t	2	2026-08-11
 5	t	3	2026-08-12
 7	t	7	2026-08-14
@@ -15875,6 +15887,8 @@ t	7421	111	\N	t
 t	7493	111	\N	f
 t	7520	109	\N	f
 t	7521	23	\N	t
+t	7730	23	\N	t
+t	7729	109	\N	f
 \.
 
 
@@ -16073,6 +16087,7 @@ COPY despesas_db.transferencia (id, creditavel_id, valor_real) FROM stdin;
 7651	23	625.06
 7696	3	1567.10
 7722	6	713.65
+7732	26	219.24
 \.
 
 
@@ -16170,14 +16185,14 @@ SELECT pg_catalog.setval('despesas_db.meta_id_seq', 58, true);
 -- Name: movimentacao_id_seq; Type: SEQUENCE SET; Schema: despesas_db; Owner: despesas
 --
 
-SELECT pg_catalog.setval('despesas_db.movimentacao_id_seq', 7728, true);
+SELECT pg_catalog.setval('despesas_db.movimentacao_id_seq', 7735, true);
 
 
 --
 -- Name: notificacao_id_seq; Type: SEQUENCE SET; Schema: despesas_db; Owner: despesas
 --
 
-SELECT pg_catalog.setval('despesas_db.notificacao_id_seq', 31, true);
+SELECT pg_catalog.setval('despesas_db.notificacao_id_seq', 32, true);
 
 
 --
