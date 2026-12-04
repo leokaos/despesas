@@ -15650,10 +15650,11 @@ COPY despesas_db.notificacao (id, executado, origem_alerta_id, target_date) FROM
 26	t	2	2026-11-11
 28	t	3	2026-11-12
 27	t	8	2026-11-06
-29	f	5	2026-12-08
 30	f	7	2026-12-15
 31	f	2	2026-12-11
 32	f	8	2026-12-08
+29	t	5	2026-12-08
+33	f	3	2026-12-14
 3	t	2	2026-08-11
 5	t	3	2026-08-12
 7	t	7	2026-08-14
@@ -16192,7 +16193,7 @@ SELECT pg_catalog.setval('despesas_db.movimentacao_id_seq', 7735, true);
 -- Name: notificacao_id_seq; Type: SEQUENCE SET; Schema: despesas_db; Owner: despesas
 --
 
-SELECT pg_catalog.setval('despesas_db.notificacao_id_seq', 32, true);
+SELECT pg_catalog.setval('despesas_db.notificacao_id_seq', 33, true);
 
 
 --
