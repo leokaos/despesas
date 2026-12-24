@@ -6,7 +6,21 @@ Faz o bump da versão
 
 `mvnw clean install -P prod`
 
-Faz o build da aplicação EAR e Angular
+Faz o build da aplicação EAR, Angular e do pacote Python do crawler. Requer Python com pip instalado e disponível no `PATH`. O build instala as dependências em um ambiente virtual isolado e gera o wheel do crawler.
+
+Para executar somente o build do crawler:
+
+`mvnw -pl despesas-crawler compile`
+
+O ambiente virtual e o wheel gerado ficam em `despesas-crawler/target`. Para iniciar a API localmente após o build, no diretório `despesas-crawler`:
+
+Windows:
+
+`target\venv\Scripts\python -m uvicorn despesas_crawler.main:app --reload`
+
+Linux/macOS:
+
+`target/venv/bin/python -m uvicorn despesas_crawler.main:app --reload`
 
 `git add . && git push`
 

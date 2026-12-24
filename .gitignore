@@ -7,7 +7,7 @@
 .hg/*
 **/node_modules/*
 *.versionsBackup
-*/__pycache__/*
+*__pycache__*
 
 
 #CONFIGURACAO DO BUILD

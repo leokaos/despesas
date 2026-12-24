@@ -14,6 +14,7 @@
 
 	<modules>
 		<module>despesas-ui</module>
+		<module>despesas-acoes-server</module>
 		<module>despesas-ejb</module>
 		<module>despesas-web</module>
 		<module>despesas-ear</module>
