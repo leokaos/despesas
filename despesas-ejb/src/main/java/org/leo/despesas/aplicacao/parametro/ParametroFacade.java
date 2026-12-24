@@ -23,4 +23,6 @@ public interface ParametroFacade {
 	List<String> getIgnoreWords();
 	
 	String getUrlParaFeriados();
+	
+	String getUrlParaAcao();
 }

@@ -74,4 +74,12 @@ public class ParametroFacadeIml implements ParametroFacade {
 		return parametro.getValor();
 	}
 
+	@Override
+	public String getUrlParaAcao() {
+
+		Parametro parametro = entityManager.find(Parametro.class, "ACAO_URL");
+
+		return parametro.getValor();
+	}
+
 }
