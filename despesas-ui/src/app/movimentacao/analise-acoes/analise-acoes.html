@@ -1,0 +1,199 @@
+<span class="page-title">
+    <i class="pi pi-chevron-right"></i> Análise de Ações
+</span>
+
+<div class="form-panel">
+
+    <div class="flex flex-row w-full gap-5 mb-4">
+
+        <div>
+            <label for="ticker-acao">Ativo: </label>
+            <input
+                id="ticker-acao"
+                pInputText type="text"
+                (keydown.enter)="adicionarAcao()"
+                placeholder="Ex.: KNCR11"
+                [(ngModel)]="tickerAcao">
+        </div>
+
+        <div class="grow"></div>
+
+        <div class="flex items-center gap-4">
+            <p-button
+                label="Adicionar"
+                icon="pi pi-plus"
+                (click)="adicionarAcao()"
+                [disabled]="!tickerAcao.trim()" />
+        </div>
+    </div>
+
+    <div class="carrossel-wrap">
+
+        <p-button
+            icon="pi pi-chevron-left"
+            [rounded]="true"
+            severity="secondary"
+            (click)="lista.scrollBy({ left: -360, behavior: 'smooth' })" />
+
+        <div class="carrossel-lista" #lista>
+
+            @for (item of carteira(); track item.acao.ticker) {
+
+            <div class="card"
+                [class.selecionado]="acaoDestacada() === item.acao.ticker"
+                [style.backgroundColor]="item.acao.cor"
+                (click)="selecionarAcao(item.acao.ticker)">
+
+                <strong>{{ item.acao.ticker }}</strong>
+                <span>Inicial: {{ valorInicial(item.acao) | number:'1.2-2':'pt-BR' }}</span>
+                <span>Atual: {{ valorAtual(item.acao) | number:'1.2-2':'pt-BR' }}</span>
+
+                <div (click)="$event.stopPropagation()">
+                    <p-inputNumber
+                        [(ngModel)]="item.valorInvestir"
+                        mode="currency"
+                        currency="BRL"
+                        locale="pt-BR" [min]="0" />
+                </div>
+
+                <p-button
+                    icon="pi pi-trash"
+                    severity="danger"
+                    [text]="true"
+                    [rounded]="true"
+                    (click)="$event.stopPropagation();
+                   removerItem(item)" />
+            </div>
+
+            } @empty {
+            <p>Busque um ativo e clique em Adicionar para montar sua carteira.</p>
+            }
+        </div>
+
+        <p-button
+            icon="pi pi-chevron-right"
+            [rounded]="true"
+            severity="secondary"
+            (click)="lista.scrollBy({ left: 360, behavior: 'smooth' })" />
+
+    </div>
+
+    <div class="w-full my-6">
+
+        <h3 class="text-lg font-semibold mb-2">Histórico Mensal</h3>
+
+        <p-table [value]="mesesHistorico()" [scrollable]="true">
+
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Mês</th>
+                    @for (item of carteira(); track item.acao.ticker) {
+                    <th
+                        class="force-center"
+                        [attr.colspan]="3"
+                        [class.fund-highlight]="acaoDestacada() === item.acao.ticker"
+                        [style.backgroundColor]="acaoDestacada() === item.acao.ticker ? item.acao.cor : null">
+                        {{ item.acao.ticker }}
+                    </th>
+                    }
+                    <th class="force-center">Subtotal de dividendos</th>
+                </tr>
+                <tr>
+                    <th></th>
+                    @for (item of carteira(); track item.acao.ticker) {
+                    <th class="force-center">Valor</th>
+                    <th class="force-center">Yield</th>
+                    <th class="force-center">Ganho</th>
+                    }
+                    <th></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-mes>
+                <tr>
+                    <td>{{ mes }}</td>
+                    @for (item of carteira(); track item.acao.ticker) {
+                    <td
+                        class="force-center"
+                        [class.fund-highlight]="acaoDestacada() === item.acao.ticker"
+                        [style.backgroundColor]="acaoDestacada() === item.acao.ticker ? item.acao.cor : null">
+                        {{ valorAcaoNoMes(item, mes) | number:'1.2-2':'pt-BR' }}
+                    </td>
+                    <td
+                        class="force-center"
+                        [class.fund-highlight]="acaoDestacada() === item.acao.ticker"
+                        [style.backgroundColor]="acaoDestacada() === item.acao.ticker ? item.acao.cor : null">
+                        {{ dividendosPorCotaNoMes(item, mes) | number:'1.2-6':'pt-BR' }}
+                    </td>
+                    <td
+                        class="force-center"
+                        [class.fund-highlight]="acaoDestacada() === item.acao.ticker"
+                        [style.backgroundColor]="acaoDestacada() === item.acao.ticker ? item.acao.cor : null">
+                        {{ recebidoNoMes(item, mes) | number:'1.2-2':'pt-BR' }}
+                    </td>
+                    }
+                    <td class="force-center"><b>{{ subtotalMensal(mes) | number:'1.2-2':'pt-BR' }}</b></td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <div class="w-full my-6">
+        <h3 class="text-lg font-semibold mb-2">Resultado Final</h3>
+        <p-table [value]="carteira()">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Ativo</th>
+                    <th class="force-center">Qtd. Cotas</th>
+                    <th class="force-center">Capital Investido</th>
+                    <th class="force-center">Valor Atual</th>
+                    <th class="force-center">Dividendos</th>
+                    <th class="force-center">Rendimento Médio/Mês (R$)</th>
+                    <th class="force-center">Variação Unitária</th>
+                    <th class="force-center">Variação Total</th>
+                    <th class="force-center">Ganho Líquido</th>
+                    <th class="force-center">Retorno %</th>
+                    <th>Composição</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item>
+                <tr
+                    [class.fund-highlight-row]="acaoDestacada() === item.acao.ticker"
+                    (click)="selecionarAcao(item.acao.ticker)"
+                    [style.backgroundColor]="acaoDestacada() === item.acao.ticker ? item.acao.cor : null">
+                    <td><b>{{ item.acao.ticker }}</b></td>
+                    <td class="force-center">{{ qtdCotas(item) }}</td>
+                    <td class="force-center">{{ valorInvestido(item) | number:'1.2-2':'pt-BR' }}</td>
+                    <td class="force-center">{{ valorAtualTotal(item) | number:'1.2-2':'pt-BR' }}</td>
+                    <td class="force-center">{{ proventosRecebidos(item) | number:'1.2-2':'pt-BR' }}</td>
+                    <td class="force-center">{{ rendimentoMedioMensal(item) | number:'1.2-2':'pt-BR' }}</td>
+                    <td class="force-center">{{ variacaoUnitaria(item) | number:'1.2-2':'pt-BR' }}</td>
+                    <td class="force-center">{{ variacaoTotal(item) | number:'1.2-2':'pt-BR' }}</td>
+                    <td
+                        class="force-center"
+                        [class.text-green-600]="ganhoLiquido(item) >= 0"
+                        [class.text-red-600]="ganhoLiquido(item) < 0">
+                        <b>{{ ganhoLiquido(item) | number:'1.2-2':'pt-BR' }}</b>
+                    </td>
+                    <td class="force-center">{{ retornoPercent(item) | number:'1.2-2':'pt-BR' }}%</td>
+                    <td class="text-sm">{{ composicao(item) }}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td><b>Subtotal</b></td>
+                    <td class="force-center"><b>{{ totalCotas() }}</b></td>
+                    <td class="force-center"><b>{{ totalCapitalInvestido() | number:'1.2-2':'pt-BR' }}</b></td>
+                    <td class="force-center"><b>{{ totalValorAtual() | number:'1.2-2':'pt-BR' }}</b></td>
+                    <td class="force-center"><b>{{ totalProventos() | number:'1.2-2':'pt-BR' }}</b></td>
+                    <td class="force-center"><b>{{ rendimentoMedioMensalTotal() | number:'1.2-2':'pt-BR' }}</b></td>
+                    <td class="force-center">-</td>
+                    <td class="force-center"><b>{{ totalVariacao() | number:'1.2-2':'pt-BR' }}</b></td>
+                    <td class="force-center"><b>{{ totalGanho() | number:'1.2-2':'pt-BR' }}</b></td>
+                    <td class="force-center"><b>{{ totalRetorno() | number:'1.2-2':'pt-BR' }}%</b></td>
+                    <td class="text-sm">Dividendos recebidos + variação do valor da ação</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+</div>

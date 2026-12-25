@@ -47,6 +47,7 @@ import { BulkEditReceita } from './movimentacao/bulk-edit-receita/bulk-edit-rece
 import { AlertView } from './cadastros/alerta/alert-view/alert-view';
 import { AtivoView } from './cadastros/debitavel/ativo-view/ativo-view';
 import { AtivoEdit } from './cadastros/debitavel/ativo-edit/ativo-edit';
+import { AnaliseAcoes } from './movimentacao/analise-acoes/analise-acoes';
 
 export const routes: Routes = [
   { path: 'tipo-despesas', component: TipoDespesasView },
@@ -108,6 +109,7 @@ export const routes: Routes = [
   { path: 'controleFeriados', component: FeriadoManager },
   { path: 'edicaoLoteDespesa', component: BulkEditDespesa },
   { path: 'edicaoLoteReceita', component: BulkEditReceita },
+  { path: 'analiseAcoes', component: AnaliseAcoes },
 
   //GRAFICO
   { path: 'extrato', component: ExtratoMensal },
