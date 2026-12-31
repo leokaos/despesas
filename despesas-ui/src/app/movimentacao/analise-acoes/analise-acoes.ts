@@ -65,6 +65,14 @@ export class AnaliseAcoes {
     }
   }
 
+  atualizarValorInvestir(item: ItemCarteira, valor: number | null): void {
+    this.carteira.update((carteira) =>
+      carteira.map((i) =>
+        i.acao.ticker === item.acao.ticker ? { ...i, valorInvestir: valor ?? 0 } : i
+      )
+    );
+  }
+
   selecionarAcao(ticker: string): void {
     this.acaoDestacada.update((selecionado) => (selecionado === ticker ? null : ticker));
   }

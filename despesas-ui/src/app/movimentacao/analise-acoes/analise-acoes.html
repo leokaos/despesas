@@ -50,7 +50,8 @@
 
                 <div (click)="$event.stopPropagation()">
                     <p-inputNumber
-                        [(ngModel)]="item.valorInvestir"
+                        [ngModel]="item.valorInvestir"
+                        (ngModelChange)="atualizarValorInvestir(item, $event)"
                         mode="currency"
                         currency="BRL"
                         locale="pt-BR" [min]="0" />

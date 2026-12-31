@@ -39,15 +39,11 @@ class IdentificarTickerTests(unittest.TestCase):
     @patch("src.extrator.requests.Session")
     def test_identifies_stock(self, session_factory):
         session = session_factory.return_value.__enter__.return_value
-        not_found = Mock(status_code=404)
         stock_page = Mock(
             status_code=200,
             text='<h1 class="lh-4" title="PETR4 - PETROBRAS">PETR4 - <small>PETROBRAS</small></h1>',
         )
-        session.get.side_effect = [
-            not_found,
-            stock_page,
-        ]
+        session.get.return_value = stock_page
 
         resultado = identificar_ticker("PETR4")
 
@@ -59,10 +55,16 @@ class IdentificarTickerTests(unittest.TestCase):
     @patch("src.extrator.requests.Session")
     def test_extracts_data_with_the_identification_session(self, session_factory, extrair_fii):
         session = session_factory.return_value.__enter__.return_value
-        session.get.return_value = Mock(
-            status_code=200,
-            text='<h1 class="lh-4" title="KNCR11 - Kinea Rendimentos Imobiliários"></h1>',
-        )
+        session.get.side_effect = [
+            Mock(status_code=404),
+            Mock(
+                status_code=200,
+                text=(
+                    '<h1 class="lh-4" title="KNCR11 - Kinea Rendimentos Imobiliários">'
+                    "KNCR11 - <small>Kinea Rendimentos Imobiliários</small></h1>"
+                ),
+            ),
+        ]
 
         resultado = extrair_dados_ticker("KNCR11")
 
